@@ -6,15 +6,15 @@ import type { Stat } from '../types';
 
 export const company = {
   name: 'S&D Build Solutions',
+  alternateNames: ['SND Build Solutions', 'SND Build Solution', 'S&D Build Solution', 'S & D Build Solutions'],
   shortName: 'S&D',
-  tagline: 'Construction | Renovation | Interiors',
+  tagline: 'Construction | Renovation | Interior Work',
   values: ['Quality', 'Durability', 'Reliability'],
   logoMark: 'S&D',
   logoImage: '/images/sd-build-solutions-logo.png',
   logoImageLight: '/images/sd-build-solutions-logo.png',
-  description: 'S&D Build Solutions by Shailesh Gaurishankar Pal & Dinesh Dalsingar Rajbhar in Malad East, Mumbai. Construction, home renovation, interior work and specialist finishing services.',
-  siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ||
-    (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173'),
+  description: 'S&D Build Solutions (SND Build Solution) by Shailesh Gaurishankar Pal & Dinesh Dalsingar Rajbhar in Malad East, Mumbai. Interior work, home renovation, construction and specialist finishing services.',
+  siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://sndbuildsolutions.com',
 };
 
 export const contact = {
@@ -56,7 +56,7 @@ export const nav = [
 
 export const announcement = { enabled: false, text: company.tagline, cta: 'Discuss your project' };
 export const hero = {
-  eyebrow: 'Construction · Renovation · Interiors',
+  eyebrow: 'Construction · Renovation · Interior Work',
   headline: ['Spaces to live.', 'Stories to tell.'],
   copy: company.description,
   primaryCta: 'Discuss your project',
@@ -75,8 +75,8 @@ export const offers = [
 export const budgetOptions = ['Under ₹5 lakh', '₹5 - 10 lakh', '₹10 - 20 lakh', '₹20 - 40 lakh', '₹40 lakh +', 'Not sure yet'];
 
 export const seo = {
-  defaultTitle: 'S&D Build Solutions | Construction, Renovation & Interiors in Mumbai',
-  defaultDescription: 'Contact Shailesh Gaurishankar Pal & Dinesh Dalsingar Rajbhar at S&D Build Solutions, Malad East, Mumbai, for construction, home renovation, interiors, carpentry, plumbing, electrical and finishing work.',
+  defaultTitle: 'S&D Build Solutions | Interior Work, Construction & Renovation in Mumbai',
+  defaultDescription: 'S&D Build Solutions (SND Build Solution), Malad East Mumbai: interior work, home renovation, construction, carpentry, tiles, plumbing & painting. Call 9653196477.',
   enableLocalBusinessSchema: true,
 };
 

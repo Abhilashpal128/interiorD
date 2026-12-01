@@ -7,13 +7,12 @@ import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
 import { ScrollManager } from './components/ScrollManager';
 import HomePage from './pages/HomePage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
+import NotFoundPage from './pages/NotFoundPage';
+import { PrivacyPage, TermsPage } from './pages/LegalPages';
 
-const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
-const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
-const PrivacyPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPage })));
-const TermsPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.TermsPage })));
 
 export default function App() {
   const { pathname } = useLocation();

@@ -2,8 +2,9 @@ import type { Faq } from '../types';
 import { company, contact } from '../config/site';
 
 export const faqs: Faq[] = [
-  { q: 'What services does S&D Build Solutions offer?', a: 'Our services include construction and civil work, home renovation, interior work, tiles, marble and granite, furniture and carpentry, plumbing and electrical, aluminium, glass and uPVC work, and painting and finishing.' },
-  { q: 'Where is S&D Build Solutions based?', a: `We are based at ${contact.addressLines.join(', ')}. Share your project location with us to discuss availability.` },
+  { q: 'What services does S&D Build Solutions (SND Build Solution) offer?', a: 'S&D Build Solutions offers interior work, home renovation, construction and civil work, tiles, marble and granite, furniture and carpentry, plumbing and electrical, aluminium, glass and uPVC work, and painting and finishing in Malad East and across Mumbai.' },
+  { q: 'Where is S&D Build Solutions based?', a: `We are based at ${contact.addressLines.join(', ')}. Share your project location in Malad East or elsewhere in Mumbai with us to discuss availability.` },
+  { q: 'Does S&D Build Solutions take up complete home interior work in Mumbai?', a: 'Yes. We handle complete home interior work as well as room-specific projects in Mumbai, including living room media walls, bedroom wardrobes, custom furniture and carpentry, ceilings, lighting, glazing and painting.' },
   { q: 'How can I contact Shailesh Gaurishankar Pal & Dinesh Dalsingar Rajbhar?', a: `Call ${contact.phones[0]!.display} or ${contact.phones[1]!.display}, or email ${contact.email}. You can also use the enquiry form on this website.` },
   { q: 'How long does the project take?', a: 'The timeline depends on the work, site conditions and materials. Discuss your requirements and preferred schedule with Shailesh Gaurishankar Pal & Dinesh Dalsingar Rajbhar so the timeline can be agreed for your project.' },
   { q: 'Can I enquire about a single service?', a: 'Yes. Choose the relevant service in the enquiry form and describe what you need, whether it is carpentry, painting, stone work or another service listed on our card.' },

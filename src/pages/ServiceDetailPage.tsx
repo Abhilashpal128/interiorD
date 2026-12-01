@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { getService, services } from '../data/services';
+import { company, contact } from '../config/site';
 import { useSeo } from '../hooks/useSeo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SmartImage } from '../components/SmartImage';
@@ -11,7 +12,49 @@ export default function ServiceDetailPage() {
   const { id = '' } = useParams();
   const service = getService(id);
   const { openEnquiry } = useEnquiry();
-  useSeo({ title: service?.title ?? 'Service not found', description: service?.short, path: `/services/${service?.id ?? id}`, image: service?.image, noindex: !service });
+  const baseUrl = company.siteUrl.replace(/\/$/, '');
+  const serviceUrl = `${baseUrl}/services/${service?.id ?? id}`;
+  useSeo({
+    title: service ? `${service.title} in Malad East, Mumbai` : 'Service not found',
+    description: service ? `${service.short} By ${company.name} (SND Build Solution), Malad East, Mumbai. Call ${contact.phoneDisplay}.` : undefined,
+    path: `/services/${service?.id ?? id}`,
+    image: service?.image,
+    noindex: !service,
+    jsonLd: service
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: service.title,
+            serviceType: service.title,
+            description: service.long,
+            url: serviceUrl,
+            image: new URL(service.image, `${baseUrl}/`).href,
+            provider: {
+              '@type': 'HomeAndConstructionBusiness',
+              '@id': `${baseUrl}/#business`,
+              name: company.name,
+              alternateName: company.alternateNames,
+              telephone: contact.phoneTel,
+              address: { '@type': 'PostalAddress', ...contact.postalAddress },
+            },
+            areaServed: [
+              { '@type': 'Place', name: 'Malad East, Mumbai' },
+              { '@type': 'City', name: 'Mumbai' },
+            ],
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Services', item: `${baseUrl}/#services` },
+              { '@type': 'ListItem', position: 3, name: service.title, item: serviceUrl },
+            ],
+          },
+        ]
+      : undefined,
+  });
   if (!service) return <NotFoundPage />;
   const others = services.filter((s) => s.id !== service.id).slice(0, 4);
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getProject, projects } from '../data/projects';
+import { company } from '../config/site';
 import { useSeo } from '../hooks/useSeo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SmartImage } from '../components/SmartImage';
@@ -18,12 +19,37 @@ export default function ProjectDetailPage() {
   const [idx, setIdx] = useState(0);
   useEffect(() => setIdx(0), [slug]);
   const { openEnquiry } = useEnquiry();
+  const baseUrl = company.siteUrl.replace(/\/$/, '');
+  const projectUrl = `${baseUrl}/projects/${project?.slug ?? slug}`;
   useSeo({
-    title: project ? project.title : 'Project not found',
-    description: project?.description,
-    path: `/projects/${slug}`,
+    title: project ? `${project.title} — ${project.service}` : 'Project not found',
+    description: project ? `${project.description} ${project.service} by ${company.name} in Mumbai.` : undefined,
+    path: `/projects/${project?.slug ?? slug}`,
     image: project?.cover,
     noindex: !project,
+    jsonLd: project
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CreativeWork',
+            name: project.title,
+            description: project.description,
+            url: projectUrl,
+            image: project.gallery.map((g) => new URL(g, `${baseUrl}/`).href),
+            about: project.service,
+            creator: { '@type': 'HomeAndConstructionBusiness', '@id': `${baseUrl}/#business`, name: company.name },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Projects', item: `${baseUrl}/#projects` },
+              { '@type': 'ListItem', position: 3, name: project.title, item: projectUrl },
+            ],
+          },
+        ]
+      : undefined,
   });
   if (!project) return <NotFoundPage />;
 

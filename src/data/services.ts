@@ -22,10 +22,10 @@ export const services: Service[] = [
   {
     id: 'interior-work',
     title: 'Interior Work',
-    short: 'Interior work that brings your rooms, finishes and everyday needs together.',
-    long: 'S&D Build Solutions undertakes interior work for your space. Tell us about the rooms you want to improve, your preferred style and the practical details that matter to you, from storage to finishes.',
+    short: 'End-to-end interior work in Mumbai — living rooms, bedrooms, media walls, storage and finishes.',
+    long: 'S&D Build Solutions (SND Build Solution) undertakes complete residential and commercial interior work in Malad East and across Mumbai. Tell us about the rooms you want to design or upgrade, from living and dining feature walls, false ceilings and lighting to custom wardrobes, storage and coordinated surface finishes.',
     image: p.livingDining.src, imageAlt: p.livingDining.alt, layout: 'tall',
-    highlights: ['Home interior work', 'Room improvements', 'Interior finishes', 'Coordination with carpentry and finishing work'],
+    highlights: ['Home & apartment interior work in Mumbai', 'Living room, bedroom & media-wall execution', 'False ceiling, lighting & interior finishes', 'Coordination with carpentry, electrical & painting'],
   },
   {
     id: 'tiles-marble-granite',

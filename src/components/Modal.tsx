@@ -52,6 +52,8 @@ export function Modal({ open, onClose, title, children, size = 'md', hideTitle }
     };
   }, [open, onClose]);
 
+  if (typeof document === 'undefined') return null;
+
   return createPortal(
     <AnimatePresence>
       {open && (

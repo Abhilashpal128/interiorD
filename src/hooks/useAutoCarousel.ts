@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState, type FocusEvent } from 'react';
 
 export function useAutoCarousel(slideCount: number, intervalMs = 3000) {
   const [index, setIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [isPlaying, setIsPlaying] = useState(
+    () => typeof window === 'undefined' || typeof window.matchMedia !== 'function' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
   const [pointerInside, setPointerInside] = useState(false);
   const [focusInside, setFocusInside] = useState(false);
   const activeIndex = slideCount > 0 ? index % slideCount : 0;
