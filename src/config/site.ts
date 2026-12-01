@@ -13,7 +13,7 @@ export const company = {
   logoMark: 'S&D',
   logoImage: '/images/sd-build-solutions-logo.png',
   logoImageLight: '/images/sd-build-solutions-logo.png',
-  description: 'S&D Build Solutions (SND Build Solution) by Shailesh Gaurishankar Pal & Dinesh Dalsingar Rajbhar in Malad East, Mumbai. Interior work, home renovation, construction and specialist finishing services.',
+  description: 'S&D Build Solutions (SND Build Solution) is a Mumbai-based interior work, renovation, and turnkey construction company founded by Shailesh Pal (Shailesh Gaurishankar Pal) and Dinesh Rajbhar (Dinesh Dalsingar Rajbhar), operating out of Malad East, Mumbai.',
   siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://sndbuildsolutions.com',
 };
 
@@ -76,7 +76,7 @@ export const budgetOptions = ['Under ₹5 lakh', '₹5 - 10 lakh', '₹10 - 20 l
 
 export const seo = {
   defaultTitle: 'S&D Build Solutions | Interior Work, Construction & Renovation in Mumbai',
-  defaultDescription: 'S&D Build Solutions (SND Build Solution), Malad East Mumbai: interior work, home renovation, construction, carpentry, tiles, plumbing & painting. Call 9653196477.',
+  defaultDescription: 'S&D Build Solutions (SND Build Solution) is a Malad East, Mumbai interior work, renovation & turnkey build company by Shailesh Pal & Dinesh Rajbhar. Call 9653196477.',
   enableLocalBusinessSchema: true,
 };
 
